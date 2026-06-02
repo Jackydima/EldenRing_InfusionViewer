@@ -14,14 +14,23 @@ namespace config
 	int NetPlayer5Id = -1;
 
 	bool ExtraVisualActive = false;
-	int ExtraVFX = -1;
-	int ExtraVFX1 = -1;
-	int ExtraVFX2 = -1;
-	int ExtraVFX3 = -1;
-	int ExtraVFX4 = -1;
-	int ExtraVFX5 = -1;
-	int ExtraVFX6 = -1;
-	int ExtraVFX7 = -1;
+	int RightExtraVFX = -1;
+	int RightExtraVFX1 = -1;
+	int RightExtraVFX2 = -1;
+	int RightExtraVFX3 = -1;
+	int RightExtraVFX4 = -1;
+	int RightExtraVFX5 = -1;
+	int RightExtraVFX6 = -1;
+	int RightExtraVFX7 = -1;
+
+	int LeftExtraVFX = -1;
+	int LeftExtraVFX1 = -1;
+	int LeftExtraVFX2 = -1;
+	int LeftExtraVFX3 = -1;
+	int LeftExtraVFX4 = -1;
+	int LeftExtraVFX5 = -1;
+	int LeftExtraVFX6 = -1;
+	int LeftExtraVFX7 = -1;
 
 	namespace VFX
 	{

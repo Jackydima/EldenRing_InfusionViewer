@@ -3,7 +3,8 @@
 #include "scripts.h"
 
 int g_EffectList[PLAYER_AMOUNT] = { 3001, 3002, 3003, 3004, 3005, 3006 };
-const int customExtraEffectId = 3101;
+const int customExtraEffectRightId = 3101;
+const int customExtraEffectLeftId = 3102;
 
 void ProcessCustomVisual()
 {
@@ -22,30 +23,45 @@ void ProcessCustomVisual()
     {
         if (!specialEffectPtr || !*specialEffectPtr)
             return;
-        if (bases::HasEffectId(specialEffectPtr, customExtraEffectId))
-        {
-            bases::RemoveEffect(specialEffectPtr, customExtraEffectId);
-        }
+        bases::RemoveEffect(specialEffectPtr, customExtraEffectRightId);
+        bases::RemoveEffect(specialEffectPtr, customExtraEffectLeftId);
 
         active = false;
         return;
     }
 
-    EffectData* effectData = bases::SpEffectParamInst.GetCustomEffectById(customExtraEffectId);
+    EffectData* effectData = bases::SpEffectParamInst.GetCustomEffectById(customExtraEffectRightId);
     if (!effectData)
         return;
 
-    effectData->vfxId = config::ExtraVFX;
-    effectData->vfxId1 = config::ExtraVFX1;
-    effectData->vfxId2 = config::ExtraVFX2;
-    effectData->vfxId3 = config::ExtraVFX3;
-    effectData->vfxId4 = config::ExtraVFX4;
-    effectData->vfxId5 = config::ExtraVFX5;
-    effectData->vfxId6 = config::ExtraVFX6;
-    effectData->vfxId7 = config::ExtraVFX7;
+    effectData->wepParamChange = 1;
+    effectData->vfxId = config::RightExtraVFX;
+    effectData->vfxId1 = config::RightExtraVFX1;
+    effectData->vfxId2 = config::RightExtraVFX2;
+    effectData->vfxId3 = config::RightExtraVFX3;
+    effectData->vfxId4 = config::RightExtraVFX4;
+    effectData->vfxId5 = config::RightExtraVFX5;
+    effectData->vfxId6 = config::RightExtraVFX6;
+    effectData->vfxId7 = config::RightExtraVFX7;
 
-    bases::AddEffect(*reinterpret_cast<uintptr_t**>(selfPlayerAddr), customExtraEffectId, true);
+    bases::AddEffect(*reinterpret_cast<uintptr_t**>(selfPlayerAddr), customExtraEffectRightId, true);
     active = true;
+
+    effectData = bases::SpEffectParamInst.GetCustomEffectById(customExtraEffectLeftId);
+    if (!effectData)
+        return;
+
+    effectData->wepParamChange = 2;
+    effectData->vfxId = config::LeftExtraVFX;
+    effectData->vfxId1 = config::LeftExtraVFX1;
+    effectData->vfxId2 = config::LeftExtraVFX2;
+    effectData->vfxId3 = config::LeftExtraVFX3;
+    effectData->vfxId4 = config::LeftExtraVFX4;
+    effectData->vfxId5 = config::LeftExtraVFX5;
+    effectData->vfxId6 = config::LeftExtraVFX6;
+    effectData->vfxId7 = config::LeftExtraVFX7;
+
+    bases::AddEffect(*reinterpret_cast<uintptr_t**>(selfPlayerAddr), customExtraEffectLeftId, true);
 }
 
 WeaponInfusion getInfusionValue(int32_t a_iWeaponID)
@@ -240,7 +256,8 @@ void RemoveEffectForPlayers()
         if (i == 0)
         {
             // SelfPlayer
-            bases::RemoveEffect(*memory::readOffSet<uintptr_t**>(*reinterpret_cast<uintptr_t*>(currentPlayer), 0x178), customExtraEffectId);
+            bases::RemoveEffect(*memory::readOffSet<uintptr_t**>(*reinterpret_cast<uintptr_t*>(currentPlayer), 0x178), customExtraEffectRightId);
+            bases::RemoveEffect(*memory::readOffSet<uintptr_t**>(*reinterpret_cast<uintptr_t*>(currentPlayer), 0x178), customExtraEffectLeftId);
         }
         bases::RemoveEffect(*memory::readOffSet<uintptr_t**>(*reinterpret_cast<uintptr_t*>(currentPlayer), 0x178), g_EffectList[i]);
     }
@@ -257,7 +274,10 @@ bool InitInfusionEffects()
     }
 
     // Extra Effect
-    if (!InitVisualCustomEffect(customExtraEffectId))
+    if (!InitVisualCustomEffect(customExtraEffectRightId))
+        return false;
+
+    if (!InitVisualCustomEffect(customExtraEffectLeftId))
         return false;
     return true;
 }

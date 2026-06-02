@@ -89,11 +89,11 @@ namespace bases
         logger::println("WorldChrMan: %p", reinterpret_cast<LPVOID>(WorldChrMan));
 
         // TGA Table AOB string
-        result = memory::searchUniqueAOB(StartAddress, SizeOfVirtualMem, "48 89 5C 24 48 8B FA 48 8B D9 C7 44 24 20 00 00 00 00 48", '?');
+        result = memory::searchUniqueAOB(StartAddress, SizeOfVirtualMem, "48 89 4c 24 08 57 48 83 ec 30 48 c7 44 24 28 fe ff ff ff 48 89 5c 24 48 8b fa 48 8b d9 c7 44 24 20 00 00 00 00 48", '?');
         if (result == 0)
             return false;
 
-        result += 18; // aob pattern offset of instruction!
+        result += 37; // aob pattern offset of instruction!
         SoloParamRepository = getRIPAddress(result);
         logger::println("SoloParamRepository: %p", SoloParamRepository);
 

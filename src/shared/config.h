@@ -13,14 +13,23 @@ namespace config
 	extern int NetPlayer5Id;
 
 	extern bool ExtraVisualActive;
-	extern int ExtraVFX;
-	extern int ExtraVFX1;
-	extern int ExtraVFX2;
-	extern int ExtraVFX3;
-	extern int ExtraVFX4;
-	extern int ExtraVFX5;
-	extern int ExtraVFX6;
-	extern int ExtraVFX7;
+	extern int RightExtraVFX;
+	extern int RightExtraVFX1;
+	extern int RightExtraVFX2;
+	extern int RightExtraVFX3;
+	extern int RightExtraVFX4;
+	extern int RightExtraVFX5;
+	extern int RightExtraVFX6;
+	extern int RightExtraVFX7;
+
+	extern int LeftExtraVFX;
+	extern int LeftExtraVFX1;
+	extern int LeftExtraVFX2;
+	extern int LeftExtraVFX3;
+	extern int LeftExtraVFX4;
+	extern int LeftExtraVFX5;
+	extern int LeftExtraVFX6;
+	extern int LeftExtraVFX7;
 
 	namespace VFX
 	{

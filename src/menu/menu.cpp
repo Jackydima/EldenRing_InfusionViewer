@@ -191,15 +191,25 @@ static void RenderMenu()
             ImGui::DragInt("Blood RightHand", &config::VFX::g_BloodEffectR, 1.0f, -1, 23107000);
             ImGui::DragInt("Blood LeftHand", &config::VFX::g_BloodEffectL, 1.0f, -1, 23107000);
 
-            ImGui::SeparatorText("Extra Effect");
-            ImGui::DragInt("VFX", &config::ExtraVFX, 1.0f, -1, 23107000);
-            ImGui::DragInt("VFX 1", &config::ExtraVFX1, 1.0f, -1, 23107000);
-            ImGui::DragInt("VFX 2", &config::ExtraVFX2, 1.0f, -1, 23107000);
-            ImGui::DragInt("VFX 3", &config::ExtraVFX3, 1.0f, -1, 23107000);
-            ImGui::DragInt("VFX 4", &config::ExtraVFX4, 1.0f, -1, 23107000);
-            ImGui::DragInt("VFX 5", &config::ExtraVFX5, 1.0f, -1, 23107000);
-            ImGui::DragInt("VFX 6", &config::ExtraVFX6, 1.0f, -1, 23107000);
-            ImGui::DragInt("VFX 7", &config::ExtraVFX7, 1.0f, -1, 23107000);
+            ImGui::SeparatorText("Extra Effect Righthand");
+            ImGui::DragInt("Right VFX", &config::RightExtraVFX, 1.0f, -1, 23107000);
+            ImGui::DragInt("Right VFX 1", &config::RightExtraVFX1, 1.0f, -1, 23107000);
+            ImGui::DragInt("Right VFX 2", &config::RightExtraVFX2, 1.0f, -1, 23107000);
+            ImGui::DragInt("Right VFX 3", &config::RightExtraVFX3, 1.0f, -1, 23107000);
+            ImGui::DragInt("Right VFX 4", &config::RightExtraVFX4, 1.0f, -1, 23107000);
+            ImGui::DragInt("RightVFX 5", &config::RightExtraVFX5, 1.0f, -1, 23107000);
+            ImGui::DragInt("Right VFX 6", &config::RightExtraVFX6, 1.0f, -1, 23107000);
+            ImGui::DragInt("Right VFX 7", &config::RightExtraVFX7, 1.0f, -1, 23107000);
+
+            ImGui::SeparatorText("Extra Effect Lefthand");
+            ImGui::DragInt("Left VFX", &config::LeftExtraVFX, 1.0f, -1, 23107000);
+            ImGui::DragInt("Left VFX 1", &config::LeftExtraVFX1, 1.0f, -1, 23107000);
+            ImGui::DragInt("Left VFX 2", &config::LeftExtraVFX2, 1.0f, -1, 23107000);
+            ImGui::DragInt("Left VFX 3", &config::LeftExtraVFX3, 1.0f, -1, 23107000);
+            ImGui::DragInt("Left VFX 4", &config::LeftExtraVFX4, 1.0f, -1, 23107000);
+            ImGui::DragInt("Left VFX 5", &config::LeftExtraVFX5, 1.0f, -1, 23107000);
+            ImGui::DragInt("Left VFX 6", &config::LeftExtraVFX6, 1.0f, -1, 23107000);
+            ImGui::DragInt("Left VFX 7", &config::LeftExtraVFX7, 1.0f, -1, 23107000);
             ImGui::Checkbox("ExtraVisual Active", &config::ExtraVisualActive);
 
             ImGui::EndTabItem();

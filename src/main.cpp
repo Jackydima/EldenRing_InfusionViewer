@@ -68,6 +68,7 @@ static DWORD WINAPI MainThread(LPVOID lpParam)
 
     if (!InitInfusionEffects())
     {
+        logger::println("Issues with InitInfusionEffects");
         MH_DisableHook(MH_ALL_HOOKS); // Ignore errors here for now
         MH_Uninitialize();
         Sleep(100);
