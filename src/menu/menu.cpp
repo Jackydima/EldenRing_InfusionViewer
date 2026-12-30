@@ -98,6 +98,12 @@ static LRESULT CALLBACK HookWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM l
             return 0;
         }
         break;
+    case WM_CLOSE:
+    case WM_DESTROY:
+        {
+            config::saveSettings();
+            break;
+        }
     }
 
     if (g_Initialized && g_MenuActive)
@@ -211,6 +217,13 @@ static void RenderMenu()
             ImGui::DragInt("Left VFX 6", &config::LeftExtraVFX6, 1.0f, -1, 23107000);
             ImGui::DragInt("Left VFX 7", &config::LeftExtraVFX7, 1.0f, -1, 23107000);
             ImGui::Checkbox("ExtraVisual Active", &config::ExtraVisualActive);
+
+            ImGui::SeparatorText("Other");
+
+            if (ImGui::Button("Reset Settings", ImVec2(0.0f, 40.0f)))
+            {
+                config::resetSettings();
+            }
 
             ImGui::EndTabItem();
         }

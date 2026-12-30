@@ -1,7 +1,20 @@
 #pragma once
 
+#include <filesystem>
+#include <Windows.h>
+#include <inicpp.h>
+
+#include "../tools/debug_print.h"
+
+// Singleton class might be usefull now
+// And use dynamic map entries for settings, since typing everything by hand is getting annyoing lol
+// design: map<string, Attribute>: => exp. <"RightExtraVFX", 62> for map<string, int> where Attribute is a container for a value
 namespace config
 {
+	extern ini::IniFile g_Settings;
+	extern std::filesystem::path g_SettingsPath;
+	extern bool bSettingsInitiated;
+
 	extern int cycleSpeed;
 	extern bool InfusionViewerActive;
 	extern bool PhantomColorActive;
@@ -54,4 +67,10 @@ namespace config
 		extern int g_BloodEffectR;
 		extern int g_BloodEffectL;
 	}
+
+	bool initConfig(HMODULE a_MainModule);
+	void loadSettings();
+	void saveSettings();
+	void resetSettings();
+	void writeDefaultSettings(std::filesystem::path& a_Path);
 }

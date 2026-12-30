@@ -3,6 +3,23 @@
 
 bool g_pRunning = true;
 constexpr int TRIES = 20;
+HMODULE g_LibHModule;
+
+// Handler for crashes
+LONG WINAPI CrashHandler(EXCEPTION_POINTERS* ExceptionInfo) {
+    DWORD code = ExceptionInfo->ExceptionRecord->ExceptionCode;
+
+    // Filter out harmless debug/C++ exceptions, only catch fatal crashes
+    if (code == EXCEPTION_ACCESS_VIOLATION ||
+        code == EXCEPTION_STACK_OVERFLOW ||
+        code == EXCEPTION_ILLEGAL_INSTRUCTION)
+    {
+        config::saveSettings();
+    }
+
+    return EXCEPTION_CONTINUE_SEARCH;
+}
+
 
 static void MainLoop()
 {
@@ -38,6 +55,13 @@ static DWORD WINAPI MainThread(LPVOID lpParam)
         FreeLibraryAndExitThread((HMODULE)lpParam, 0);
         return 0;
     }
+
+    // load settings and setup config file
+    if (!config::initConfig(g_LibHModule))
+        logger::println("Failed initializing saved settings");
+
+    // Crash Handler -> saving config
+    AddVectoredExceptionHandler(1, CrashHandler);
 
     int tries = TRIES;
     while (!bases::initialize())
@@ -77,6 +101,8 @@ static DWORD WINAPI MainThread(LPVOID lpParam)
         FreeLibraryAndExitThread((HMODULE)lpParam, 0);
         return 0;
     }
+
+    config::loadSettings();
     
     while (g_pRunning)
     {
@@ -93,7 +119,6 @@ static DWORD WINAPI MainThread(LPVOID lpParam)
     Sleep(100);
     CleanUpMenu();
 
-
     FreeLibraryAndExitThread((HMODULE)lpParam, 0);
     return 0;
 }
@@ -106,6 +131,7 @@ BOOL APIENTRY DllMain( HMODULE hModule,
     switch (ul_reason_for_call)
     {
     case DLL_PROCESS_ATTACH:
+        g_LibHModule = hModule;
         DisableThreadLibraryCalls(hModule);
         CreateThread(nullptr,0,MainThread,hModule,0,nullptr);
         break;
