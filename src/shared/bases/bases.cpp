@@ -30,7 +30,7 @@ namespace bases
 
     namespace playerOffsets
     {
-        const std::vector<intptr_t> debugPhantomColor = { 0x538 };
+        const std::vector<intptr_t> debugPhantomColor = { 0x540 };
         const std::vector<intptr_t> moduleListPtr = { 0x190 };
         const std::vector<intptr_t> moduleChrVfxModule = { 0x190, 0xB8 };
         const std::vector<intptr_t> moduleChrSfxModule = { 0x190, 0xB0 };
